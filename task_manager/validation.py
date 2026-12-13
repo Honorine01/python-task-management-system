@@ -2,17 +2,15 @@ from datetime import datetime
 
 
 def validate_task_title(title):
-    if not title or not title.strip():
-        print("Error: Task title cannot be empty.")
-        return False
+    if not title or len(title.strip()) == 0:
+        raise ValueError("Task title cannot be empty.")
 
     return True
 
 
 def validate_task_description(description):
-    if not description or not description.strip():
-        print("Error: Task description cannot be empty.")
-        return False
+    if not description or len(description.strip()) == 0:
+        raise ValueError("Task description cannot be empty.")
 
     return True
 
@@ -23,5 +21,4 @@ def validate_due_date(due_date):
         return True
 
     except ValueError:
-        print("Error: Invalid due date. Please use YYYY-MM-DD format.")
-        return False
+        raise ValueError("Invalid due date. Please use YYYY-MM-DD format.")
